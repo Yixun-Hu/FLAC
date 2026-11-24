@@ -1354,3 +1354,16 @@ Yixun switched the coordinating session's model with `/model` at about 15:30. Th
   session. The launch checkout `/n/fs/gatrdp/codespace/exp-46-launch` is untouched at Y46.
 - **Next on Yixun's word only:** L7 then L8 on the A6000 box; then the results commit R46 (push needs his go); then
   neuronic sheet step 5.
+
+## 2026-11-24 11:23 EST — coordinator: L7 + L8 handed to the A6000 session (coordinating session)
+
+- **Yixun, verbatim:** "我已经贴给OrbitRIR对应的A6000的机器了" (he pasted the L7 + L8 go into the A6000 session).
+- What was pasted: the six-point instruction drafted on 2026-11-23 20:48 EST — `git pull --rebase` in
+  `~/codespace/exp-46-publish` (origin `289ab959`), then execute `c4flip_data_curve_a6000_l7_l8_brief.md`: L7 per the
+  neuronic sheet step 4 (stage → rsync → sha256 → training-check → publish, one run after another), L8 per the A6000
+  sheet step 2 (40 cells, K=8 on card 0, K=1 on card 1, seeds 42–46), then `exp46_collect.py` and its `verify`; stop
+  there. R46 and its push are not part of this go. Stop on any refusal; ask before sharing a card; Yixun types any
+  password or Duo code himself.
+- Expected: L7 ≈ 46 GB neuronic → NAS (rate unknown); L8 ≈ 4.5 h on two free cards (projected from E0, not measured).
+- At 11:23 EST no rsync from the A6000 box was running on the neuronic login node yet. This session cannot see the A6000 box; progress comes from the A6000 session's report (pasted by Yixun) or its
+  records commits on origin.
