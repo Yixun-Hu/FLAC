@@ -1388,3 +1388,15 @@ Yixun switched the coordinating session's model with `/model` at about 15:30. Th
   handed to the A6000 session carries the neutral comment `neuronic-exp46`.
 - **Next:** the A6000 session adds the key line (restrict + from=), stages four runs and reports "staged x4"; only then
   does the coordinating session submit the push job.
+
+## 2026-11-25 16:00 EST — coordinator: L7 4P (a) staged x4 reported; TCP source probes from two compute nodes (coordinating session)
+
+- **A6000 session (pasted by Yixun, ~16:00 EST):** `provision` + `stage` x4 exited 0 at 12:20 EST; all four `$RUN.incoming`
+  exist, empty, none published. Key NOT added yet. `/var/log/auth.log` is root-only (no sudo), so it runs a read-only
+  watcher on port 22 until 2026-11-26 15:57 EST and asked for raw TCP probes from two different compute nodes.
+- **Probes** (CPU jobs, raw TCP to 10.249.7.49:22, banner read, held 20 s, no credentials):
+  - job 4317434 on neu301 (local src 172.17.32.101 via 172.17.32.1): 15:59:15 -> 15:59:35 EST, banner `SSH-2.0-OpenSSH_9.6p`;
+  - job 4317435 on neu307 (local src 172.17.32.107 via 172.17.32.1): 15:59:15 -> 15:59:35 EST, same banner.
+  Logs: `c4flip_data_curve_2026-11-25_15-58-34_l7_tcp_probe_{neu301,other}.log`.
+- **Next:** the A6000 session matches the times to source addresses, adds the key line, replies "key added, from=<...>".
+  The push job is not submitted before that reply.
