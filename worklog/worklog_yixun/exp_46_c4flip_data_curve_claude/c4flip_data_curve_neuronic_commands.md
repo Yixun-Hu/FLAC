@@ -186,6 +186,25 @@ python -B $E/exp46_registry.py training-check $RUN --run-dir $DST/$RUN.incoming 
 python -B $E/exp46_nas_publish.py publish --dest-root $DST --run $RUN
 #    training-check re-validates the loss record, the f100 delta verification record (f100) and every retained receipt
 
+# 4P. AMENDMENT (2026-11-24; Yixun: "批准，用 Slurm 作业"): the A6000 box cannot reach neuronic (no DNS, port 22 times out),
+#     so the copy line of step 4 is reversed -- neuronic PUSHES into the staged dirs. Every check of step 4 is kept; only
+#     the order becomes stage x4 -> push x4 -> check + publish x4. Reachability probe (no credentials): login node and
+#     compute node neu301 both get "Permission denied (publickey,password)" from yixunhu@10.249.7.49; host key ED25519
+#     SHA256:2z+40Wzfpt2f4DsQO3j6OYuQ6IpRPuwRp67253i5MbU matches ($E/c4flip_data_curve_2026-11-24_20-41-38_l7_push_probe.log).
+#     a. A6000 (A6000 session): authorized_keys line for neuronic's existing public key, `restrict` + `from=` the
+#        source address its sshd logged; then `provision`, then `stage --dest-root $DST --run $RUN` for all four; report
+#        "staged x4". Nothing is pushed before that report.
+#     b. neuronic (coordinating session), ONE CPU Slurm job, never on the login node:
+TS=$(date +%Y-%m-%d_%H-%M-%S)
+sbatch --output=$M/$E/c4flip_data_curve_${TS}_l7_push_job.log $E/exp46_l7_push_neuronic.sbatch $M/$E
+#        The job pins the host key, refuses unless every source has TRAINING_COMMITTED.json + CHECKPOINTS.sha256 and
+#        every $DST/$RUN.incoming is an existing, empty, non-link dir with no published $DST/$RUN, then runs per run
+#        `rsync -a --partial --exclude .exp46_tools --stats` $SRC/ -> $DST/$RUN.incoming/ (one log per run), stopping at
+#        the first non-zero exit. The neuronic source dirs are only read.
+#     c. A6000: per run, unchanged from step 4: (cd $DST/$RUN.incoming && sha256sum -c CHECKPOINTS.sha256) ->
+#        exp46_registry.py training-check -> exp46_nas_publish.py publish. Then L8 (A6000 sheet step 2).
+#     After L7, the A6000 session removes the neuronic key line from authorized_keys (it is needed only for this copy).
+
 # 5. (L8, neuronic part) -- after the last exp_46 job ended and the A6000 sheet pushed the results commit R46. Two roots
 #    receive the published evidence, each sha256-verified: the BUILD checkout B = a fresh detached worktree of R46 (the
 #    launch checkout stays at Y46), and the GENERATOR root G = the neuronic main checkout, where every older row

@@ -1367,3 +1367,24 @@ Yixun switched the coordinating session's model with `/model` at about 15:30. Th
 - Expected: L7 ≈ 46 GB neuronic → NAS (rate unknown); L8 ≈ 4.5 h on two free cards (projected from E0, not measured).
 - At 11:23 EST no rsync from the A6000 box was running on the neuronic login node yet. This session cannot see the A6000 box; progress comes from the A6000 session's report (pasted by Yixun) or its
   records commits on origin.
+
+## 2026-11-24 20:43 EST — coordinator: L7 blocked on the A6000 side; push from neuronic approved; probe PASS (coordinating session)
+
+- **A6000 session report (pasted by Yixun, ~14:10 EST):** brief pre-check 2 failed. `ssh neuronic` -> "Could not resolve
+  hostname neuronic"; `ssh neuronic.cs.princeton.edu` -> port 22 timed out. Nothing of L7 / L8 ran; publish worktree at
+  `289ab959`, tree 46 at X46, both clean; NAS mounted (12 TB free), `checkpoints/exp46_c4flip_data_curve` exists, empty.
+  It asked neuronic to probe the reverse direction and proposed stage x4 -> push x4 -> check + publish x4.
+- **Probes (no credentials sent, known_hosts not written):**
+  - login node (src 128.112.155.190) -> `yixunhu@10.249.7.49`: "Permission denied (publickey,password)", rc 255;
+  - CPU job 4314218 on neu301 (src 172.17.32.101 via 172.17.32.1): same, rc 255; rsync 3.4.1 on the node
+    (`c4flip_data_curve_2026-11-24_20-41-38_l7_push_probe.log`);
+  - host key ED25519 `SHA256:2z+40Wzfpt2f4DsQO3j6OYuQ6IpRPuwRp67253i5MbU` from both = the A6000 session's fingerprint.
+- **Yixun, verbatim:** "批准，用 Slurm 作业" (push from neuronic, the copy inside a Slurm CPU job, not on the login node).
+- Neuronic sheet step 4 amended as **4P** (same checks; order stage x4 -> push x4 -> check + publish x4); new launcher
+  `exp46_l7_push_neuronic.sbatch` (host-key pin, pre-check that each source is sealed and each `.incoming` is staged and
+  empty, sequential rsync, stop at first failure, one log per run; `bash -n` clean). No Codex round: exp_46's three
+  code-review rounds are used up (CLAUDE.md cap); recorded here as reviewed by the coordinating session only.
+- Key: neuronic's existing `~/.ssh/id_ed25519.pub` (no new key). Its comment field holds an e-mail address, so the line
+  handed to the A6000 session carries the neutral comment `neuronic-exp46`.
+- **Next:** the A6000 session adds the key line (restrict + from=), stages four runs and reports "staged x4"; only then
+  does the coordinating session submit the push job.
