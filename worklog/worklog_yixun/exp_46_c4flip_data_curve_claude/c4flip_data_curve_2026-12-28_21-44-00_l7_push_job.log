@@ -1,0 +1,14 @@
+EXP46 L7 PUSH start 2026-12-28T21:44:47-05:00 node=neu331.neuronic.cs.princeton.edu job=4590832
+pre-check exp46_C4Ff025_l40_2x32: source sealed, /media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming staged and empty
+pre-check exp46_C4Ff050_l40_2x32: source sealed, /media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff050_l40_2x32.incoming staged and empty
+pre-check exp46_C4Ff075_l40_2x32: source sealed, /media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff075_l40_2x32.incoming staged and empty
+pre-check exp46_C4Ff100_l40_2x32: source sealed, /media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff100_l40_2x32.incoming staged and empty
+push exp46_C4Ff025_l40_2x32 -> yixunhu@10.249.7.49:/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/  log=/n/fs/gatrdp/codespace/exp-46-c4flip-data-curve/worklog/worklog_yixun/exp_46_c4flip_data_curve_claude/c4flip_data_curve_2026-12-28_21-44-48_l7_push_exp46_C4Ff025_l40_2x32.log
+rc=0 elapsed_s=228 source_bytes=11595755667
+push exp46_C4Ff050_l40_2x32 -> yixunhu@10.249.7.49:/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff050_l40_2x32.incoming/  log=/n/fs/gatrdp/codespace/exp-46-c4flip-data-curve/worklog/worklog_yixun/exp_46_c4flip_data_curve_claude/c4flip_data_curve_2026-12-28_21-48-36_l7_push_exp46_C4Ff050_l40_2x32.log
+rc=0 elapsed_s=235 source_bytes=11595754655
+push exp46_C4Ff075_l40_2x32 -> yixunhu@10.249.7.49:/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff075_l40_2x32.incoming/  log=/n/fs/gatrdp/codespace/exp-46-c4flip-data-curve/worklog/worklog_yixun/exp_46_c4flip_data_curve_claude/c4flip_data_curve_2026-12-28_21-52-31_l7_push_exp46_C4Ff075_l40_2x32.log
+rc=0 elapsed_s=222 source_bytes=11595795312
+push exp46_C4Ff100_l40_2x32 -> yixunhu@10.249.7.49:/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff100_l40_2x32.incoming/  log=/n/fs/gatrdp/codespace/exp-46-c4flip-data-curve/worklog/worklog_yixun/exp_46_c4flip_data_curve_claude/c4flip_data_curve_2026-12-28_21-56-13_l7_push_exp46_C4Ff100_l40_2x32.log
+rc=0 elapsed_s=232 source_bytes=11595850766
+EXP46 L7 PUSH COMPLETE 2026-12-28T22:00:05-05:00: 4 runs pushed; next: A6000 sha256sum -c -> training-check -> publish per run

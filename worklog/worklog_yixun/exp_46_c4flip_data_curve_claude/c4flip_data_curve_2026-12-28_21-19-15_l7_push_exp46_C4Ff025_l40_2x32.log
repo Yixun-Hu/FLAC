@@ -1,0 +1,60 @@
+rsync: [generator] failed to set times on "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/.": Operation not permitted (1)
+rsync: [generator] failed to set times on "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/.exp46_lock.released_2026-11-21_14-03-53": Operation not permitted (1)
+rsync: [generator] failed to set times on "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/evidence": Operation not permitted (1)
+rsync: [generator] failed to set times on "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/receipts": Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/.CHECKPOINTS.sha256.39tmiW" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/.TRAINING_COMMITTED.json.qnAAyc" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/.TRAINING_COMMITTED.json.sha256.47A7J3" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/.TRAINING_COMPLETE.json.mGhfhP" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/.TRAINING_COMPLETE.json.sha256.WRisYv" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/.at_launch_exp46_C4Ff025_l40_2x32_neuronic_FULL_2026-11-21_14-03-53.json.SftSoA" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/.epoch=10-step=12500.ckpt.QN03aL" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/.epoch=13-step=15000.ckpt.F0aLMq" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/.epoch=15-step=17500.ckpt.ip0BEm" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/.epoch=17-step=20000.ckpt.AjDiaf" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/.epoch=19-step=22500.ckpt.uGOeY6" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/.epoch=2-step=2500.ckpt.9WZOsV" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/.epoch=21-step=25000.ckpt.eSGqzG" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/.epoch=23-step=27500.ckpt.ECQkVb" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/.epoch=26-step=30000.ckpt.On9OG8" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/.epoch=28-step=32500.ckpt.BXhzg2" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/.epoch=30-step=35000.ckpt.FZEUsr" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/.epoch=32-step=37500.ckpt.aRBrrH" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/.epoch=34-step=40000.ckpt.TFVKIP" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/.epoch=4-step=5000.ckpt.oWhTJ0" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/.epoch=6-step=7500.ckpt.j92Hmo" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/.epoch=8-step=10000.ckpt.2To8v5" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/.exp46_lock.released_2026-11-21_14-03-53/.holder.igkXpY" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/evidence/.run_evidence.json.rank0.json.p4v5em" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/evidence/.run_evidence.json.rank1.json.ljIanr" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/receipts/.SNAPSHOT.links.WKhfJp" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/receipts/.SNAPSHOT.sha256.yBygU8" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/receipts/.c4flip_data_curve_e0_receipt.json.KGPX25" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/receipts/.c4flip_data_curve_e0_receipt.json.sha256.hrR0jK" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/receipts/.c4flip_data_curve_env_receipt_neuronic.json.EdB2Mu" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/receipts/.c4flip_data_curve_env_receipt_neuronic.json.sha256.bNkfuR" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/receipts/.c4flip_data_curve_smoke_exp46_C4Ff025_l40_2x32_neuronic_2026-11-21_12-26-02.json.TagLVy" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/receipts/.c4flip_data_curve_smoke_exp46_C4Ff025_l40_2x32_neuronic_2026-11-21_12-26-02.json.sha256.tmQ3uB" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/receipts/.loss_record.csv.kzxSh7" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/receipts/.loss_record_hparams.yaml.6IoUOa" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/receipts/.smoke_log.log.DnQgxB" failed: Operation not permitted (1)
+rsync: [receiver] mkstemp "/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/receipts/.train.log.gQU8Hz" failed: Operation not permitted (1)
+
+Number of files: 41 (reg: 37, dir: 4)
+Number of created files: 40 (reg: 37, dir: 3)
+Number of deleted files: 0
+Number of regular files transferred: 37
+Total file size: 11,595,753,806 bytes
+Total transferred file size: 11,595,753,806 bytes
+Literal data: 11,595,753,806 bytes
+Matched data: 0 bytes
+File list size: 0
+File list generation time: 0.002 seconds
+File list transfer time: 0.000 seconds
+Total bytes sent: 11,598,588,048
+Total bytes received: 742
+
+sent 11,598,588,048 bytes  received 742 bytes  83,744,323.39 bytes/sec
+total size is 11,595,753,806  speedup is 1.00
+rsync error: some files/attrs were not transferred (see previous errors) (code 23) at main.c(1338) [sender=3.4.1]
+rc=23 elapsed_s=138 source_bytes=11595755667

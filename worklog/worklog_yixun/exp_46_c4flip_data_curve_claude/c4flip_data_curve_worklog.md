@@ -1400,3 +1400,46 @@ Yixun switched the coordinating session's model with `/model` at about 15:30. Th
   Logs: `c4flip_data_curve_2026-11-25_15-58-34_l7_tcp_probe_{neu301,other}.log`.
 - **Next:** the A6000 session matches the times to source addresses, adds the key line, replies "key added, from=<...>".
   The push job is not submitted before that reply.
+
+## 2026-12-28 21:10–22:00 EST — coordinator: L7 4P (b) DONE: probes, key added, push 4590777 FAILED (rc 23, cifs), push 4590832 COMPLETED 4/4 rc 0 (coordinating session)
+
+- **Yixun (~21:12 EST, verbatim):** "你把对应的checkpoint传回mae-cab-lab-server, 10.249.7.49".
+- **A6000 session (pasted by Yixun, 21:10 EST):** the four `$RUN.incoming` dirs staged since 11-25, empty; key not added
+  because no connection from 172.17.32.x or 128.112.155.190 reached port 22 in four 24 h watch windows; asked for one
+  probe from the login node and one from a compute node of the push job's kind.
+- **Probes** (raw TCP to 10.249.7.49:22, held 20 s, no credentials), both rc=0:
+  - login node, 21:13:31 EST, route via 128.112.155.129 src 128.112.155.190;
+  - job 4590760 on neu331 (partition `all`), 21:13:38 EST, route via 172.17.32.1 src 172.17.32.131.
+  `ssh-keyscan` from the login node at 21:14:19 matched the pinned host key. Logs:
+  `c4flip_data_curve_2026-12-28_21-13-{31_l7_tcp_probe_login,38_l7_tcp_probe_neu331}.log` (the login one transcribed).
+- **A6000 reply (21:16 EST):** `key added, from="128.112.139.210"`. Its watcher saw neu331 as the NAT address
+  128.112.139.210 (21:13:39.003) and the login node as 128.112.155.190; only 128.112.139.210 is allowed. The added key is
+  this account's `~/.ssh/id_ed25519` (fingerprint `SHA256:0lpMZspUKwcVU8yMi9IMdouQFgQAZNBlWxiCpx7QCZE`). Both push jobs
+  were therefore pinned with `--nodelist=neu331`.
+- **Push job 4590777** (21:19:14 EST): all four pre-checks passed; run 025 ended rc 23 after 138 s. The receiver refused
+  every file (`mkstemp ... Operation not permitted (1)`, 37/37) and every mtime; 11.6 GB were sent and nothing was
+  stored; three empty dirs were left in `exp46_C4Ff025_l40_2x32.incoming`. The job stopped; 050/075/100 not started.
+  Logs: `c4flip_data_curve_2026-12-28_21-19-10_l7_push_job.log`, `..._21-19-15_l7_push_exp46_C4Ff025_l40_2x32.log`.
+- **Cause (A6000 session, 21:34 EST):** `/media/diskstation` is cifs 3.1.1 mounted `uid=0,forceuid,gid=0,forcegid,
+  file_mode=0777,dir_mode=0777,nounix`; uid 1007 (yixunhu) cannot chmod or set mtimes; a remount needs root (no sudo).
+  Receiver-side tests with rsync 3.2.8: `-a` rc 23, nothing stored; `-rlD` stores but rc 23 (failed to set
+  permissions); `-rlD --chmod=a=rwx` with receiver umask 000 rc 0, `sha256sum -c` OK, `.exp46_tools` excluded, rerun
+  rc 0. It removed the three empty dirs (rmdir); all four `.incoming` empty again.
+- **Script change** (`exp46_l7_push_neuronic.sbatch`, rsync line only; every check unchanged):
+  `rsync -rlD --partial --exclude .exp46_tools --chmod=a=rwx --rsync-path='umask 000 && rsync' --stats -e "$SSH"`.
+  Not Codex-reviewed: a one-line flag change specified and receiver-tested by the A6000 session; the copied contents
+  are verified independently by `sha256sum -c CHECKPOINTS.sha256` on the A6000. Symlink check before resubmitting: 0 in
+  each source (`find $SRC -type l -not -path '*/.exp46_tools/*'`).
+- **Push job 4590832** (neu331, 21:44:47 -> 22:00:05 EST, COMPLETED, exit 0): pre-checks passed, then per run
+  (rsync rc, regular files, bytes, seconds), no rsync error or warning line in any run log:
+
+  | run | rc | files | bytes | s |
+  |---|---|---|---|---|
+  | exp46_C4Ff025_l40_2x32 | 0 | 37 | 11,595,753,806 | 228 |
+  | exp46_C4Ff050_l40_2x32 | 0 | 37 | 11,595,752,799 | 235 |
+  | exp46_C4Ff075_l40_2x32 | 0 | 37 | 11,595,793,460 | 222 |
+  | exp46_C4Ff100_l40_2x32 | 0 | 39 | 11,595,848,818 | 232 |
+
+  Logs: `c4flip_data_curve_2026-12-28_21-44-00_l7_push_job.log` and the four `..._21-4*/21-5*_l7_push_<run>.log`.
+- **Next:** Yixun relays the result to the A6000 session, which runs `sha256sum -c` -> training-check -> publish per
+  run, then L8, and removes the `neuronic-exp46` key line after L7.

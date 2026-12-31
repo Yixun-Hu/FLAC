@@ -48,7 +48,11 @@ for RUN in "${RUNS[@]}"; do
   T0=$(date +%s)
   echo "push $RUN -> $DEST:$DST/$RUN.incoming/  log=$RLOG"
   rc=0
-  rsync -a --partial --exclude .exp46_tools --stats -e "$SSH" "$SRC/" "$DEST:$DST/$RUN.incoming/" > "$RLOG" 2>&1 || rc=$?
+  # 2026-12-28 (A6000 session, receiver-tested): $DST is a cifs mount (forceuid 0, mode 0777) where chmod and utime fail
+  # with EPERM, so `-a` (job 4590777) stored nothing, rc 23. -rlD skips perms/times/owner/group; --chmod=a=rwx plus a
+  # receiver umask 000 makes the target mode equal the mount's 0777, so rsync attempts no chmod. Contents are unchanged
+  # and still checked by sha256sum -c CHECKPOINTS.sha256 on the A6000.
+  rsync -rlD --partial --exclude .exp46_tools --chmod=a=rwx --rsync-path='umask 000 && rsync' --stats -e "$SSH" "$SRC/" "$DEST:$DST/$RUN.incoming/" > "$RLOG" 2>&1 || rc=$?
   T1=$(date +%s)
   echo "rc=$rc elapsed_s=$((T1 - T0)) source_bytes=$(du -sb --exclude .exp46_tools "$SRC" | cut -f1)" | tee -a "$RLOG"
   if [ "$rc" -ne 0 ]; then echo "EXP46 L7 PUSH FAILED at $RUN (rc $rc); later runs not pushed" >&2; exit "$rc"; fi

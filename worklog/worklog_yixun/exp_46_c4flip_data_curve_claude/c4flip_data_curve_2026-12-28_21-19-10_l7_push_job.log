@@ -1,0 +1,8 @@
+EXP46 L7 PUSH start 2026-12-28T21:19:14-05:00 node=neu331.neuronic.cs.princeton.edu job=4590777
+pre-check exp46_C4Ff025_l40_2x32: source sealed, /media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming staged and empty
+pre-check exp46_C4Ff050_l40_2x32: source sealed, /media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff050_l40_2x32.incoming staged and empty
+pre-check exp46_C4Ff075_l40_2x32: source sealed, /media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff075_l40_2x32.incoming staged and empty
+pre-check exp46_C4Ff100_l40_2x32: source sealed, /media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff100_l40_2x32.incoming staged and empty
+push exp46_C4Ff025_l40_2x32 -> yixunhu@10.249.7.49:/media/diskstation/yixunhu/FLAC/checkpoints/exp46_c4flip_data_curve/exp46_C4Ff025_l40_2x32.incoming/  log=/n/fs/gatrdp/codespace/exp-46-c4flip-data-curve/worklog/worklog_yixun/exp_46_c4flip_data_curve_claude/c4flip_data_curve_2026-12-28_21-19-15_l7_push_exp46_C4Ff025_l40_2x32.log
+rc=23 elapsed_s=138 source_bytes=11595755667
+EXP46 L7 PUSH FAILED at exp46_C4Ff025_l40_2x32 (rc 23); later runs not pushed
